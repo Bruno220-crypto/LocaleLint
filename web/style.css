@@ -137,7 +137,11 @@ textarea:focus { border-color: #675fe5; outline: 3px solid #edecff; outline-offs
 .link { font-size: 13px; color: var(--secondary); font-weight: 500; gap: 6px; }
 .link:hover:enabled { color: var(--violet); }
 .link .icon { width: 16px; }
-footer { margin: 18px 0 28px; font-size: 12px; color: var(--muted); }
+footer { margin: 16px 0 14px; font-size: 12px; color: var(--muted); }
+#resources { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 24px; }
+#resources a { color: #484f72; text-decoration: none; font-size: 13px; font-weight: 500; }
+#resources a:last-child { color: var(--violet); }
+#resources a:hover, #resources a:focus-visible { text-decoration: underline; }
 footer .link { font-size: 12px; }
 .nothing, .empty { color: var(--secondary); padding: 37px 20px; text-align: center; }
 .empty { display: flex; flex-direction: column; margin: auto; align-items: center; gap: 16px; max-width: 450px; }

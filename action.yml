@@ -1,0 +1,72 @@
+name: LocaleLint for Roblox
+description: Check a Roblox localization CSV for duplicate entries, missing translations and placeholder mismatches.
+inputs:
+  file:
+    description: Path to one CSV file relative to the repository root.
+    required: true
+  locales:
+    description: Comma-separated translation columns. Leave empty to check all detected languages.
+    required: false
+    default: ''
+  strict:
+    description: Fail on warnings as well as errors.
+    required: false
+    default: 'false'
+outputs:
+  exit-code:
+    description: '0 for pass, 1 for failed checks, 2 for invalid input or a runner error.'
+    value: ${{ steps.check.outputs.code }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '24'
+        package-manager-cache: false
+    - name: Check translations
+      id: check
+      shell: bash
+      env:
+        TABLE: ${{ inputs.file }}
+        LOCALES: ${{ inputs.locales }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        node - <<'NODE'
+        const fs = require('node:fs');
+        const path = require('node:path');
+        const { spawnSync } = require('node:child_process');
+        const { randomUUID } = require('node:crypto');
+        const { TABLE, LOCALES, STRICT, GITHUB_ACTION_PATH, GITHUB_WORKSPACE, GITHUB_OUTPUT } = process.env;
+
+        function check() {
+          if (!['true', 'false'].includes(STRICT)) throw Error('Set strict to true or false.');
+          if (!TABLE || TABLE === '-' || path.isAbsolute(TABLE)) throw Error('Provide a relative CSV path.');
+          const root = fs.realpathSync(GITHUB_WORKSPACE);
+          const target = fs.realpathSync(path.resolve(root, TABLE));
+          const file = path.relative(root, target);
+          if (file === '-' || file.startsWith('..' + path.sep) || path.isAbsolute(file) || !fs.statSync(target).isFile()) {
+            throw Error('The input must be a regular file inside the workspace.');
+          }
+          const args = [path.join(GITHUB_ACTION_PATH, 'bin', 'localelint.js')];
+          if (STRICT === 'true') args.push('--strict');
+          if (LOCALES) args.push('--locales=' + LOCALES);
+          args.push('--', file);
+          const child = spawnSync(process.execPath, args, { cwd: root, stdio: ['ignore', 1, 1] });
+          if (child.error) throw child.error;
+          return child.status ?? 2;
+        }
+
+        // CSV cells and path errors are untrusted. Keep both streams behind one marker.
+        const marker = randomUUID();
+        fs.writeSync(1, '::stop-commands::' + marker + '\n');
+        let code = 2;
+        try {
+          code = check();
+        } catch (error) {
+          fs.writeSync(1, 'LocaleLint failed. ' + error.message + '\n');
+        } finally {
+          fs.writeSync(1, '::' + marker + '::\n');
+        }
+        fs.appendFileSync(GITHUB_OUTPUT, 'code=' + code + '\n');
+        process.exitCode = code;
+        NODE

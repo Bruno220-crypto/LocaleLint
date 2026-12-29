@@ -28,7 +28,9 @@ test('the offline build contains a parseable script, the demo and no remote reso
   execFileSync(process.execPath, [path.join(root, 'scripts', 'build.js')]);
   const html = read('dist/LocaleLint.html');
   assert.match(html, /connect-src 'none'/);
-  assert.doesNotMatch(html, /<(?:link|script|img)\b[^>]*(?:href|src)=/i);
+  assert.doesNotMatch(html, /<(?:link|script|img)\b[^>]*(?:href|src)=["'](?!data:)/i);
+  assert.ok(html.includes('LocaleLint ' + JSON.parse(read('package.json')).version));
+  assert.ok(html.includes('/issues/new?template=feedback.yml'));
   const scripts = [...html.matchAll(/<script>([\s\S]+?)<\/script>/g)];
   assert.equal(scripts.length, 1);
   assert.doesNotThrow(() => new vm.Script(scripts[0][1]));

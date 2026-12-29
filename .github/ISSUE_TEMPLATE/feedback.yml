@@ -1,0 +1,25 @@
+name: Test feedback
+description: Tell us how one check worked for your Roblox localization workflow.
+body:
+  - type: markdown
+    attributes:
+      value: This is a public GitHub issue. Please leave out private game data, usernames and real translation tables. A made-up row is enough.
+  - type: dropdown
+    id: context
+    attributes:
+      label: What did you try?
+      options:
+        - Built-in sample
+        - My own CSV in the browser or offline editor
+        - CLI
+        - GitHub Action
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What helped, got in your way or looked wrong?
+      placeholder: "For example, our empty regional translations are intentional. I'd like to see which ones already have a language fallback."
+    validations:
+      required: true

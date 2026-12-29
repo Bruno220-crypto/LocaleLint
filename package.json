@@ -1,6 +1,6 @@
 {
   "name": "localelint-roblox",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Check and repair Roblox localization CSV files offline.",
   "private": true,
   "license": "MIT",

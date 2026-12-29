@@ -1,10 +1,12 @@
 # LocaleLint
 
-Check a Roblox localization CSV before you upload it. LocaleLint runs the same checks in an offline editor and a command-line tool. Both keep your data on your device.
+Catch broken Roblox translations before they reach players. LocaleLint checks the same CSV in a browser, on the command line and in a pull request.
 
-**[Download the offline editor](https://github.com/Bruno220-crypto/LocaleLint/releases/latest/download/LocaleLint.html)** · [Deutsche Anleitung](docs/DE.md) · [Report an issue](https://github.com/Bruno220-crypto/LocaleLint/issues/new/choose)
+**[Try the interactive demo](https://bruno220-crypto.github.io/LocaleLint/?lang=en)** · [Offline download](https://github.com/Bruno220-crypto/LocaleLint/releases/latest/download/LocaleLint.html) · [GitHub Action](docs/CI.md) · [Deutsch](docs/DE.md)
 
-Suppose `Welcome, {Player_Name}!` becomes `Willkommen!` in German. The cell is filled, but the greeting has lost the player's name. LocaleLint points to the German cell on line 2 and offers `{Player_Name}` for insertion.
+Suppose `Welcome, {Player_Name}!` becomes `Willkommen!` in German. The cell is filled, but the greeting has lost the player's name. In the demo, click **+ {Player_Name}** and **Apply change**. The error count drops from two to one.
+
+The browser processes the CSV locally. You can try the demo without an account. [Tell us what you tried](https://github.com/Bruno220-crypto/LocaleLint/issues/new?template=feedback.yml) or [report a bug](https://github.com/Bruno220-crypto/LocaleLint/issues/new/choose) on GitHub. Please use invented examples in public reports.
 
 ![LocaleLint demo](docs/preview.png)
 
@@ -50,11 +52,17 @@ node bin/localelint.js examples/skyport.csv --locales de,fr --json
 | `1` | Errors found, or warnings found in strict mode. |
 | `2` | Invalid arguments, unreadable file, malformed CSV or invalid header. |
 
-For CI, add a step after checkout and Node setup. This example assumes LocaleLint is at the repository root and your game table is in `localization/game.csv`.
+## Check a pull request
+
+Add this step after checking out your own repository. See the [complete workflow and input options](docs/CI.md) for a copyable example. Job logs may include keys, file names and placeholders. Use the local editor or CLI for files you cannot share with your CI runner.
 
 ```yaml
 - name: Check German and French translations
-  run: node bin/localelint.js localization/game.csv --locales de,fr --strict
+  uses: Bruno220-crypto/LocaleLint@v0.2.0
+  with:
+    file: localization/game.csv
+    locales: de,fr
+    strict: 'true'
 ```
 
 See the [project workflow](.github/workflows/test.yml) for a complete example that also runs the tests and builds the offline editor.

@@ -25,7 +25,10 @@
   };
   const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${art[name]}</svg>`;
-  let lang = 'de';
+  const project = 'https://github.com/Bruno220-crypto/LocaleLint';
+  const requested = new URLSearchParams(location.search).get('lang');
+  let lang = ['de', 'en'].includes(requested) ? requested
+    : location.protocol === 'file:' || /^de\b/i.test(navigator.language) ? 'de' : 'en';
   const t = (de, en) => lang === 'de' ? de : en;
   let report, filename, isDemo, filter, locale, query, selected, matches, page, lastDownload;
   let history = [];
@@ -106,10 +109,19 @@
           <span class="muted">${filled}/${total}</span><strong>${percent}%</strong>
         </span><span class="track"><span style="width:${percent}%"></span></span></button>`;
     }).join('') || `<div class="no-locales">${t('Keine Sprachspalten erkannt. Geprüft werden die Grundfelder.', 'No locale columns detected. Checking base fields only.')}</div>`;
-    $('footer').innerHTML = `<span>LocaleLint 0.1.0</span><span>${isDemo
+    $('footer').innerHTML = `<span>LocaleLint 0.2.0</span><span>${isDemo
       ? t('Ziehe deine CSV-Datei in dieses Fenster, um sie zu prüfen.', 'Drop your CSV into this window to check it.')
       : t('Änderungen bleiben bis zum Export in diesem Fenster.', 'Changes stay in this window until you export.')}</span>
       <button class="link" data-act="demo">${t('Demo neu laden', 'Reload demo')}</button>`;
+    const links = [
+      ['', 'GitHub'],
+      ['/blob/main/docs/CI.md', 'GitHub Action'],
+      ['/releases/latest/download/LocaleLint.html', t('Offline-Version', 'Offline version')],
+      ['/issues/new?template=feedback.yml', t('Feedback geben', 'Share feedback')],
+    ];
+    $('#resources').innerHTML = links.map(([path, label]) =>
+      `<a href="${project}${path}" rel="noopener noreferrer" target="_blank">${label}</a>`
+    ).join('');
     $('#drop').textContent = t('CSV hier ablegen', 'Drop your CSV here');
   }
 
@@ -190,7 +202,10 @@
       ${pager(matches.indexOf(selected), matches.length, 'row')}
     </div>
     <div id="body">
-      <div class="diagnosis ${i.severity}">${icon(i.severity)}<div><b>${title}</b><p>${mark(body)}</p></div></div>
+      <div class="diagnosis ${i.severity}">${icon(i.severity)}<div><b>${title}</b><p>${mark(body)}</p>
+        ${isDemo && i.key === 'gate.welcome' && i.code === 'parameters' && !history.length
+          ? `<p>${t('Klicke unten auf + {Player_Name} und dann auf „Übernehmen“.', 'Click + {Player_Name} below, then choose “Apply change”.')}</p>` : ''}
+      </div></div>
       ${i.row && i.col !== report.sourceIndex ? `<div class="label">${sourceLabel}
         <button data-act="copy" class="bare" title="${t('Text kopieren','Copy text')}" aria-label="${t('Ausgangstext kopieren','Copy source')}">${icon('copy')}</button></div>
         <div class="source" dir="auto">${mark(src(i)) || '–'}</div>` : ''}
