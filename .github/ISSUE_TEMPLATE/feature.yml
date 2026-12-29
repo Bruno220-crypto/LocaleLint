@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement for a translation workflow.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do?
+      description: Describe a specific task and where you get stuck in the offline page or CLI.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What would a good result look like?
+      description: For a new check, give one example it should flag and one it should accept. Use invented text and never attach real game exports.
+    validations:
+      required: true

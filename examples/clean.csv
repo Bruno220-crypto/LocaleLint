@@ -1,0 +1,13 @@
+Key,Context,Example,Source,de,fr,es
+gate.welcome,,At the arrivals gate,"Welcome, {Player_Name}!","Willkommen, {Player_Name}!",Bienvenue {Player_Name} !,¡Bienvenido {Player_Name}!
+flight.board,,Boarding call,Board your airship,Geh an Bord,Montez à bord,Sube a bordo
+shop.price,,Ticket desk,Ticket for {coins:int} coins,Ticket für {coins:int} Münzen,Billet à {coins:int} pièces,Billete por {coins:int} monedas
+tower.time,,Clock,Departure at {time:shorttime},Abflug um {time:shorttime},Départ à {time:shorttime},Salida a las {time:shorttime}
+map.title,,,Island map,Inselkarte,Carte de l’île,Mapa de la isla
+bag.capacity,,Baggage counter,{used:int} of {total:int} slots,{used:int} von {total:int} Plätzen,{used:int} sur {total:int} places,{used:int} de {total:int} espacios
+crew.invite,,,Invite a friend,Einen Freund einladen,Inviter un ami,Invitar a un amigo
+flight.height,,,Altitude {meters:int} m,Flughöhe {meters:int} m,Altitude {meters:int} m,Altitud {meters:int} m
+nav.back,Menu.Nav,,Back,Zurück,Retour,Volver
+avatar.back,Menu.Outfit,,Back,Rücken,Dos,Espalda
+tower.view,,,View from the tower,Blick vom Turm,Vue depuis la tour,Vista desde la torre
+pier.gate,,Gate number,Gate {1:int},Tor {1:int},Porte {1:int},Puerta {1:int}

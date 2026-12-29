@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a missed problem, a false alarm or an unexpected result.
+body:
+  - type: markdown
+    attributes:
+      value: Use invented data. Keep real game exports and private information out of public issues.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your browser or Node.js version and the LocaleLint version if known.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Small synthetic CSV
+      description: Include the header and only the rows needed to show the problem.
+      render: text
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the actions on the page or the exact CLI command with a sample filename.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Include the diagnostic code and line number if available.
+    validations:
+      required: true
